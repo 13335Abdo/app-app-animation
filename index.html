@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>9 Animations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --accent: #6366f1;
+  --pink: #ec4899;
+  --teal: #14b8a6;
+  --amber: #f59e0b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1020;
+    --card: #151b2e;
+    --text: #e8ecf5;
+    --muted: #94a3b8;
+    --line: #26304a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1020;
+  --card: #151b2e;
+  --text: #e8ecf5;
+  --muted: #94a3b8;
+  --line: #26304a;
+  color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Cairo", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 24px 16px 40px;
+}
+.wrap { max-width: 900px; margin: 0 auto; }
+h1 {
+  text-align: center;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  margin-bottom: 22px;
+  direction: ltr;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px) { .grid { grid-template-columns: 1fr; } }
+
+.card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+.num {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.stage {
+  height: 150px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.1), transparent);
+}
+.name {
+  text-align: center;
+  font-weight: 700;
+  padding: 10px 8px 14px;
+  border-top: 1px solid var(--line);
+}
+.name span { display: block; font-size: 0.8rem; color: var(--muted); font-weight: 600; direction: ltr; }
+
+.ball { width: 56px; height: 56px; border-radius: 50%; background: var(--pink); }
+.sq { width: 56px; height: 56px; border-radius: 14px; background: var(--accent); }
+
+.a-float { animation: float 2.5s ease-in-out infinite; }
+.a-pulse { animation: pulse 1.2s ease-in-out infinite; }
+.a-spin { animation: spin 1.5s linear infinite; background: linear-gradient(135deg, var(--teal), var(--accent)); }
+.a-bounce { animation: bounce 0.9s ease-in infinite alternate; }
+.a-color { animation: colorShift 4s linear infinite; }
+.a-slide { animation: slideX 2s ease-in-out infinite alternate; }
+.a-fade { animation: fadeIn 2s ease-out infinite; }
+
+.btn {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: 0;
+  color: #fff;
+  background: var(--amber);
+  padding: 11px 22px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.btn:hover { animation: shake 0.5s; }
+
+.dots { display: flex; gap: 8px; direction: ltr; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); animation: dot 1s ease-in-out infinite; }
+.dots i:nth-child(2) { animation-delay: 0.15s; }
+.dots i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bounce { from { transform: translateY(-36px); animation-timing-function: ease-in; } to { transform: translateY(36px); } }
+@keyframes colorShift { 0% { background: #ef4444; } 33% { background: #eab308; } 66% { background: #22c55e; } 100% { background: #ef4444; } }
+@keyframes slideX { from { transform: translateX(-50px); } to { transform: translateX(50px); } }
+@keyframes fadeIn { 0% { opacity: 0; transform: scale(0.6); } 60%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+@keyframes dot { 0%, 100% { transform: translateY(0); opacity: 0.4; } 50% { transform: translateY(-12px); opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>9 Animations</h1>
+<div class="grid">
+
+  <div class="card"><span class="num">1</span>
+    <div class="stage"><div class="ball a-float"></div></div>
+    <div class="name">العوم<span>Float</span></div></div>
+
+  <div class="card"><span class="num">2</span>
+    <div class="stage"><div class="sq a-pulse"></div></div>
+    <div class="name">النبض<span>Pulse</span></div></div>
+
+  <div class="card"><span class="num">3</span>
+    <div class="stage"><div class="sq a-spin"></div></div>
+    <div class="name">الدوران<span>Spin</span></div></div>
+
+  <div class="card"><span class="num">4</span>
+    <div class="stage"><div class="ball a-bounce"></div></div>
+    <div class="name">النط<span>Bounce</span></div></div>
+
+  <div class="card"><span class="num">5</span>
+    <div class="stage"><div class="sq a-color"></div></div>
+    <div class="name">تغيير اللون<span>Color Shift</span></div></div>
+
+  <div class="card"><span class="num">6</span>
+    <div class="stage"><div class="sq a-slide"></div></div>
+    <div class="name">الانزلاق<span>Slide</span></div></div>
+
+  <div class="card"><span class="num">7</span>
+    <div class="stage"><div class="sq a-fade"></div></div>
+    <div class="name">الظهور<span>Fade In</span></div></div>
+
+  <div class="card"><span class="num">8</span>
+    <div class="stage"><button class="btn">حرّك الماوس</button></div>
+    <div class="name">الهزّة<span>Shake</span></div></div>
+
+  <div class="card"><span class="num">9</span>
+    <div class="stage"><div class="dots"><i></i><i></i><i></i></div></div>
+    <div class="name">النقط المتتابعة<span>Loading Dots</span></div></div>
+
+</div>
+</div>
+</body>
+</html>
